@@ -577,6 +577,58 @@
 
     const motionPreviewVideos = [...document.querySelectorAll('[data-motion-preview]')];
     const reducedMotionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const collaboration = document.querySelector('.about-collaboration');
+    if (collaboration && 'IntersectionObserver' in window) {
+      const heading = collaboration.querySelector('h3');
+      const label = heading.textContent.trim();
+      heading.setAttribute('aria-label', label);
+      const letters = document.createDocumentFragment();
+      let index = 0;
+
+      for (const word of label.split(/\s+/)) {
+        if (index) letters.append(' ');
+        const group = document.createElement('span');
+        group.className = 'about-collaboration__word';
+        group.setAttribute('aria-hidden', 'true');
+        for (const character of word) {
+          const letter = document.createElement('span');
+          letter.className = 'about-collaboration__letter';
+          letter.style.setProperty('--letter-delay', `${index++ * 42}ms`);
+          letter.textContent = character;
+          group.append(letter);
+        }
+        letters.append(group);
+      }
+
+      heading.replaceChildren(letters);
+      function alignCollaborationGradient() {
+        for (const group of heading.children) {
+          for (const letter of group.children) {
+            const x = group.offsetLeft + letter.offsetLeft;
+            const y = group.offsetTop + letter.offsetTop;
+            letter.style.backgroundPosition = `-${x}px -${y}px`;
+            letter.style.backgroundSize = `${heading.clientWidth}px ${heading.clientHeight}px`;
+          }
+        }
+      }
+
+      alignCollaborationGradient();
+      if ('ResizeObserver' in window) {
+        const gradientObserver = new ResizeObserver(alignCollaborationGradient);
+        gradientObserver.observe(heading);
+      }
+      document.fonts?.ready.then(alignCollaborationGradient);
+      collaboration.classList.add('has-entrance');
+      const collaborationObserver = new IntersectionObserver(([entry]) => {
+        if (entry.intersectionRatio >= 0.35) {
+          collaboration.classList.add('is-in-view');
+        } else if (!entry.isIntersecting) {
+          collaboration.classList.remove('is-in-view');
+        }
+      }, { threshold: [0, 0.35] });
+      collaborationObserver.observe(collaboration);
+    }
+
     if (motionPreviewVideos.length && !reducedMotionPreference.matches && 'IntersectionObserver' in window) {
       const motionPreviewObserver = new IntersectionObserver((entries) => {
         entries.forEach(({ target, isIntersecting }) => {

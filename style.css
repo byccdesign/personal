@@ -1343,6 +1343,12 @@ radial-gradient(ellipse 4% 0.9% at 8% 91.6%, var(--contact-shadow), transparent)
         radial-gradient(ellipse 47% 13% at 48% 84%, var(--floor-shadow), transparent)   
        }
 
+    .about-hero__image {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
     .about-hero__video {
       display: block;
       width: 100%;
@@ -1558,19 +1564,39 @@ radial-gradient(ellipse 4% 0.9% at 8% 91.6%, var(--contact-shadow), transparent)
         gap: 32px;
         margin-bottom: 80px;
       }
-      .about-hero__scene { width: min(76%, 340px); margin-inline: auto; }
+      .about-hero__scene {
+        width: min(100%, 320px);
+        justify-self: center;
+      }
       .about-hero__copy { padding-top: 0; }
       .about-section + .about-section { margin-top: 80px; }
     }
 
     @media (max-width: 640px) {
       .about-logos {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         align-items: center;
         justify-items: center;
-        gap: 34px 20px;
+        gap: 28px 16px;
       }
       .about-logos__row { display: contents; }
+
+      .about-logos__row > img {
+        width: auto;
+        height: auto;
+        max-width: min(100%, 100px);
+        max-height: 28px;
+      }
+
+      .about-logos__ewa,
+      .about-logos__lavor {
+        width: min(100%, 100px);
+      }
+
+      .about-logos__dotty {
+        width: 32px;
+        height: 28px;
+      }
     }
 
     @media (max-width: 560px) {
@@ -2306,8 +2332,6 @@ radial-gradient(ellipse 4% 0.9% at 8% 91.6%, var(--contact-shadow), transparent)
     .about-reviews {
       padding: clamp(100px, 9vw, 130px) var(--site-gutter);
       border-top: 1px solid color-mix(in srgb, var(--color-border) 60%, var(--bg));
-      background: radial-gradient(circle at 86% 4%, rgba(255, 214, 159, 0.32), transparent 25%),
-        var(--color-paper);
       color: var(--description);
       overflow: clip;
     }
@@ -2334,33 +2358,181 @@ radial-gradient(ellipse 4% 0.9% at 8% 91.6%, var(--contact-shadow), transparent)
     .about-reviews__layout {
       display: grid;
       grid-template-columns: minmax(420px, 700fr) minmax(0, 700fr);
-      gap: 10%;
+      gap: 5%;
       align-items: center;
     }
 
-    .about-reviews__image {
-      width: 100%;
-      height: auto;
-      margin-top: -28px;
-      --contact-shadow: color-mix(in srgb, var(--color-charcoal) 22%, transparent);
-      --floor-shadow: color-mix(in srgb, var(--color-charcoal) 8%, transparent);
-      /* The rounded bases hide the center of each shadow, leaving a soft rim. */
-      --base-shadow: var(--contact-shadow) 70%, var(--floor-shadow) 86%, transparent;
-      background:
-        radial-gradient(ellipse 9.2% 8.4% at 80.4% 67.8%, var(--base-shadow)),
-        radial-gradient(ellipse 8.3% 8.2% at 73.1% 88.6%, var(--base-shadow)),
-        radial-gradient(ellipse 2.2% 0.9% at 5% 72.5%, var(--contact-shadow), transparent),
-        radial-gradient(ellipse 2.4% 0.9% at 11% 77%, var(--contact-shadow), transparent),
-        radial-gradient(ellipse 4.8% 1.2% at 18% 77%, var(--contact-shadow), transparent),
-        radial-gradient(ellipse 2.4% 0.9% at 23% 81.5%, var(--contact-shadow), transparent),
-        radial-gradient(ellipse 2.4% 0.9% at 66% 81%, var(--contact-shadow), transparent),
-        radial-gradient(ellipse 2.4% 0.9% at 26% 90%, var(--contact-shadow), transparent),
-        radial-gradient(ellipse 2.4% 0.9% at 34% 96%, var(--contact-shadow), transparent),
-        radial-gradient(ellipse 2.4% 0.9% at 44% 88.5%, var(--contact-shadow), transparent),
-        radial-gradient(ellipse 5% 1.3% at 53% 91.5%, var(--contact-shadow), transparent),
-        radial-gradient(ellipse 14% 5% at 16% 76%, var(--floor-shadow), transparent),
-        radial-gradient(ellipse 19% 5% at 39% 91%, var(--floor-shadow), transparent),
-        radial-gradient(ellipse 42% 10% at 51% 78%, var(--floor-shadow), transparent);
+    .about-collaboration {
+      position: relative;
+      container-type: inline-size;
+      display: grid;
+      align-items: center;
+      min-width: 0;
+      min-height: 260px;
+      padding: 64px clamp(18px, 4%, 32px);
+      border-radius: 28px;
+      background: radial-gradient(ellipse at center, var(--color-cream), transparent 72%);
+    }
+
+    .about-collaboration__frame {
+      padding: 16px 4px;
+      text-align: center;
+    }
+
+    .about-collaboration h3 {
+      --collaboration-gradient: linear-gradient(169deg, var(--color-accent-warm) 38.66%, var(--color-accent-orange) 70.8%, var(--accent) 102.94%);
+      position: relative;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(42px, 5.5vw, 94px);
+      font-weight: 500;
+      letter-spacing: -0.05em;
+      line-height: 1.15;
+      text-wrap: balance;
+      background: var(--collaboration-gradient);
+      background-clip: text;
+      color: transparent;
+    }
+
+    .about-collaboration__people {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      list-style: none;
+      pointer-events: none;
+    }
+
+    .about-collaboration__person {
+      position: absolute;
+      display: flex;
+      align-items: flex-start;
+      gap: 3px;
+      color: var(--tag-color);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .about-collaboration__person::before {
+      content: "";
+      width: 17px;
+      height: 20px;
+      background: currentColor;
+      clip-path: polygon(0 0, 100% 62%, 57% 65%, 36% 100%);
+    }
+
+    .about-collaboration__person span {
+      margin-top: 12px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--tag-color);
+      color: var(--text);
+    }
+
+    .about-collaboration__person:nth-child(1) {
+      --tag-color: var(--color-accent-warm);
+      top: 14%;
+      left: 12%;
+    }
+
+    .about-collaboration__person:nth-child(2) {
+      --tag-color: var(--color-accent-orange);
+      top: 18%;
+      right: 12%;
+    }
+
+    .about-collaboration__person:nth-child(3) {
+      --tag-color: var(--accent-light);
+      bottom: 14%;
+      left: 19%;
+    }
+
+    .about-collaboration__person:nth-child(4) {
+      --tag-color: var(--color-accent-warm);
+      bottom: 11%;
+      right: 16%;
+    }
+
+    .about-collaboration__word {
+      position: relative;
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .about-collaboration.has-entrance h3 { background-image: none; }
+
+    .about-collaboration__letter {
+      display: inline-block;
+      background-image: var(--collaboration-gradient);
+      background-clip: text;
+    }
+
+    .about-collaboration__person:nth-child(1) {
+      --entry: translate(-13cqi, -28px);
+      --sweep: translate(24cqi, 46px);
+      --cursor-delay: 60ms;
+    }
+
+    .about-collaboration__person:nth-child(2) {
+      --entry: translate(15cqi, -25px);
+      --sweep: translate(-23cqi, 38px);
+      --cursor-delay: 420ms;
+    }
+
+    .about-collaboration__person:nth-child(3) {
+      --entry: translate(-16cqi, 24px);
+      --sweep: translate(14cqi, -45px);
+      --cursor-delay: 270ms;
+    }
+
+    .about-collaboration__person:nth-child(4) {
+      --entry: translate(11cqi, 30px);
+      --sweep: translate(-14cqi, -40px);
+      --cursor-delay: 630ms;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .about-collaboration.has-entrance .about-collaboration__letter,
+      .about-collaboration.has-entrance .about-collaboration__person {
+        opacity: 0;
+      }
+
+      .about-collaboration.is-in-view .about-collaboration__letter {
+        animation: collaboration-letter 820ms var(--letter-delay) both;
+      }
+
+      .about-collaboration.is-in-view .about-collaboration__person {
+        animation: collaboration-cursor 1.5s var(--cursor-delay) both;
+      }
+
+      @keyframes collaboration-letter {
+        0% {
+          opacity: 0;
+          transform: translateY(16%) rotate(-9deg);
+          background-image: none;
+          -webkit-text-stroke: 1px var(--color-accent-orange);
+        }
+        28% {
+          opacity: 1;
+          background-image: none;
+          -webkit-text-stroke: 1px var(--color-accent-orange);
+        }
+        58% {
+          transform: translateY(-8%) rotate(3deg);
+          background-image: var(--collaboration-gradient);
+          -webkit-text-stroke: 0 transparent;
+        }
+        82% { transform: translateY(3%) rotate(-1deg); }
+        100% { opacity: 1; transform: none; }
+      }
+
+      @keyframes collaboration-cursor {
+        0% { opacity: 0; transform: var(--entry); }
+        18% { opacity: 1; }
+        52% { transform: var(--sweep); }
+        85% { transform: translate(3px, -3px); }
+        100% { opacity: 1; transform: none; }
+      }
+
     }
 
     .about-reviews__deck {
@@ -2479,11 +2651,7 @@ radial-gradient(ellipse 4% 0.9% at 8% 91.6%, var(--contact-shadow), transparent)
         max-width: 552px;
         margin: auto;
       }
-      .about-reviews__image {
-        grid-row: 1;
-        width: min(80%, 45svh);
-        margin: auto;
-      }
+      .about-collaboration { grid-row: 1; }
       .about-reviews h2 { margin-bottom: 20px; }
     }
 
