@@ -1254,8 +1254,9 @@ a:visited {
 
     /* ABOUT */
     .about {
-      padding: 133px var(--site-gutter) 180px;
-      background: linear-gradient(color-mix(in srgb, var(--color-cream) 40%, var(--bg)), var(--bg) 226px);
+      padding: 180px var(--site-gutter) 180px;
+      background:radial-gradient(circle at 86% 4%, rgba(255, 214, 159, 0.32), transparent 25%),
+#f8f4f1;
       color: var(--description);
       font-size: 18px;
       line-height: 30px;
@@ -1271,7 +1272,7 @@ a:visited {
       align-items: center;
       gap: 10px;
       padding: 11px 17px;
-      border: 1px solid color-mix(in srgb, var(--color-white) 85%, transparent);
+      border: none;
       border-radius: 999px;
       background: color-mix(in srgb, rgb(255 243 221 / 67%) 70%, rgb(255 214 159 / 42%));
       -webkit-backdrop-filter: blur(16px) saturate(150%);
@@ -1332,16 +1333,15 @@ a:visited {
       align-self: start;
       /* Contact points follow the table legs, chair base and grounded shoe. */
       background:
-        radial-gradient(ellipse 4% 0.9% at 11% 89.6%, var(--contact-shadow), transparent),
-        radial-gradient(ellipse 5% 1% at 14.7% 94.4%, var(--contact-shadow), transparent),
-        radial-gradient(ellipse 5% 1% at 32% 93.1%, var(--contact-shadow), transparent),
-        radial-gradient(ellipse 5% 1% at 25% 80.8%, var(--contact-shadow), transparent),
-        radial-gradient(ellipse 5% 1% at 31.4% 85.5%, var(--contact-shadow), transparent),
+radial-gradient(ellipse 4% 0.9% at 8% 91.6%, var(--contact-shadow), transparent),
+        radial-gradient(ellipse 5% 1% at 11.7% 96.4%, var(--contact-shadow), transparent),
+        radial-gradient(ellipse 5% 1% at 30.5% 95.1%, var(--contact-shadow), transparent),
+        radial-gradient(ellipse 5% 1% at 24% 82.5%, var(--contact-shadow), transparent),
+        radial-gradient(ellipse 5% 1% at 30.4% 87.1%, var(--contact-shadow), transparent),
         radial-gradient(ellipse 12% 1.7% at 65% 89%, var(--contact-shadow), transparent),
         radial-gradient(ellipse 22% 6% at 23% 91%, var(--floor-shadow), transparent),
         radial-gradient(ellipse 24% 6% at 65% 89%, var(--floor-shadow), transparent),
-        radial-gradient(ellipse 47% 13% at 48% 84%, var(--floor-shadow), transparent);
-    }
+        radial-gradient(ellipse 47% 13% at 48% 84%, var(--floor-shadow), transparent)    }
 
     .about-hero__video {
       display: block;
@@ -1349,6 +1349,7 @@ a:visited {
       height: auto;
       aspect-ratio: 408 / 452;
       object-fit: cover;
+      background: transparent;
     }
 
     .about-hero__copy {
@@ -1377,7 +1378,7 @@ a:visited {
     }
 
     .about-hero__summary {
-      max-width: 481px;
+      max-width: 520px;
       font-size: 22px;
       line-height: 1.4;
     }
