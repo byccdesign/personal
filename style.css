@@ -1255,8 +1255,7 @@ a:visited {
     /* ABOUT */
     .about {
       padding: 180px var(--site-gutter) 180px;
-      background:radial-gradient(circle at 86% 4%, rgba(255, 214, 159, 0.32), transparent 25%),
-#f8f4f1;
+      background:radial-gradient(ellipse 100% 38% at 10% -5%, var(--color-accent-warm) 0%, var(--color-cream) 42%, var(--color-white) 100%), var(--color-white);
       color: var(--description);
       font-size: 18px;
       line-height: 30px;
@@ -1341,7 +1340,8 @@ radial-gradient(ellipse 4% 0.9% at 8% 91.6%, var(--contact-shadow), transparent)
         radial-gradient(ellipse 12% 1.7% at 65% 89%, var(--contact-shadow), transparent),
         radial-gradient(ellipse 22% 6% at 23% 91%, var(--floor-shadow), transparent),
         radial-gradient(ellipse 24% 6% at 65% 89%, var(--floor-shadow), transparent),
-        radial-gradient(ellipse 47% 13% at 48% 84%, var(--floor-shadow), transparent)    }
+        radial-gradient(ellipse 47% 13% at 48% 84%, var(--floor-shadow), transparent)   
+       }
 
     .about-hero__video {
       display: block;
