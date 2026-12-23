@@ -95,6 +95,8 @@ import * as HeroOutlineIcons from "@heroicons/react/24/outline";
 import { jsPDF } from "jspdf";
 import { getStroke } from "perfect-freehand";
 import { unzipSync } from "fflate";
+import { UxMappingWorkspace } from "./UxMappingWorkspace.jsx";
+import { createTitanUxMapping, createUxMappingCanvasPages } from "./uxMappingData.js";
 import penIcon from "./Assets/pen.png";
 import penActiveIcon from "./Assets/pen-active.png";
 import highlighterIcon from "./Assets/highlighter.png";
@@ -1061,6 +1063,7 @@ function documentMetadata(document) {
     slug: document.slug,
     shared: Boolean(document.shared),
     guestEditable: Boolean(document.guestEditable),
+    workspaceType: document.workspaceType || null,
     folderId: document.folderId || null,
     updatedAt: document.updatedAt,
     revision: Number(document.revision || 0),
@@ -1303,6 +1306,8 @@ function pageSaveDocument(document) {
     title: synced.title,
     slug: synced.slug,
     shared: synced.shared,
+    workspaceType: synced.workspaceType || null,
+    uxMapping: synced.uxMapping || null,
     guestEditable: synced.guestEditable,
     folderId: synced.folderId || null,
     activePageId: activePage.id,
@@ -1361,6 +1366,7 @@ function routeFromPath() {
   const embedMode = searchParams.get("embed") === "1";
   const pageId = String(searchParams.get("page") || "").slice(0, 96);
   if (parts[0] === "editor" && parts[1]) return { screen: "editor", id: parts[1], publicView: false, embedMode: false };
+  if (parts[0] === "ux-mapping" && parts[1]) return { screen: "ux-mapping", id: parts[1], publicView: false, embedMode: false };
   if (parts[0]) return { screen: "editor", slug: parts[0], publicView: true, embedMode, pageId };
   return { screen: "dashboard", publicView: false, embedMode: false };
 }
@@ -1554,7 +1560,7 @@ export function App() {
             setDocuments((items) => items.some((item) => item.id === data.document.id) ? items.map((item) => item.id === data.document.id ? data.document : item) : [data.document, ...items]);
           }
         })
-      : route.screen === "editor"
+      : route.screen === "editor" || route.screen === "ux-mapping"
         ? fetchPrivateDocument(route.id || "", { signal: controller.signal, onProgress: (progress) => active && setLoadProgress(progress) }).then((loadedDocument) => {
           if (loadedDocument && active) {
             setLoadProgress(98);
@@ -1665,6 +1671,75 @@ export function App() {
     navigate(`/editor/${id}`);
   };
 
+  const createUxMappingProject = async () => {
+    const id = uid("uxmap");
+    const title = "Titan Network App · UX Mapping";
+    const doc = {
+      id,
+      title,
+      slug: `${slugify(title)}-${id.slice(-4)}`,
+      workspaceType: "ux-mapping",
+      uxMapping: createTitanUxMapping(),
+      shared: false,
+      updatedAt: new Date().toISOString(),
+      activePageId: "ux-mapping-page",
+      pages: [{ id: "ux-mapping-page", name: "UX Mapping", nodes: [], edges: [], drawings: [], annotations: [] }],
+      nodes: [], edges: [], drawings: [], annotations: [],
+    };
+    commitDocuments((items) => [doc, ...items]);
+    await writeLocalDocument(doc);
+    try { await apiRequest("save", { document: doc }); }
+    catch { /* The project remains available from the local document cache. */ }
+    setNewDialog(false);
+    navigate(`/ux-mapping/${id}`);
+  };
+
+  const createUxMappingCanvas = async (mapping) => {
+    const id = uid("canvas");
+    const title = "Titan Network App · Case Study Maps";
+    const pages = createUxMappingCanvasPages(mapping);
+    const doc = normalisePagedDocument({
+      id,
+      title,
+      slug: `${slugify(title)}-${id.slice(-4)}`,
+      shared: false,
+      guestEditable: false,
+      updatedAt: new Date().toISOString(),
+      activePageId: pages[0].id,
+      pages,
+      ...pages[0],
+    });
+    commitDocuments((items) => [doc, ...items]);
+    await writeLocalDocument(doc);
+    try {
+      const result = await apiRequest("save", { document: doc });
+      if (Number.isInteger(result?.revision)) {
+        const saved = { ...doc, revision: result.revision };
+        await writeLocalDocument(saved);
+        setDocuments((items) => items.map((item) => item.id === id ? saved : item));
+      }
+    } catch { /* The canvas remains available from the local document cache. */ }
+    setLoadProgress(6);
+    setLoadSlow(false);
+    setRouteError(null);
+    setRouteLoading(true);
+    navigate(`/editor/${id}`);
+  };
+
+  const importUxMappingProject = async (file) => {
+    if (!file || file.size > 10 * 1024 * 1024) throw new Error("Choose a project JSON file smaller than 10 MB.");
+    const payload = JSON.parse(await file.text());
+    const project = payload?.type === "mymind-ux-mapping" && payload.version === 1 ? payload.project : payload?.project || payload;
+    if (!project?.uxMapping || project.uxMapping.schemaVersion !== 1) throw new Error("This file does not contain a supported UX Mapping project.");
+    const id = uid("uxmap");
+    const title = String(project.title || "Imported UX Mapping Project").slice(0, 255);
+    const doc = { id, title, slug: `${slugify(title)}-${id.slice(-4)}`, workspaceType: "ux-mapping", uxMapping: project.uxMapping, shared: false, updatedAt: new Date().toISOString(), activePageId: "ux-mapping-page", pages: [{ id: "ux-mapping-page", name: "UX Mapping", nodes: [], edges: [], drawings: [], annotations: [] }], nodes: [], edges: [], drawings: [], annotations: [] };
+    commitDocuments((items) => [doc, ...items]);
+    await writeLocalDocument(doc);
+    try { await apiRequest("save", { document: doc }); } catch { /* Keep the imported project locally. */ }
+    navigate(`/ux-mapping/${id}`);
+  };
+
   const importDocument = async (file) => {
     const { imported } = await parseMyMindFile(file);
     const id = uid("canvas");
@@ -1697,7 +1772,7 @@ export function App() {
   if (authRequired && !route.publicView) {
     return <Login onLogin={async (password) => {
       await apiRequest("login", { password });
-      if (route.screen === "editor") {
+      if (route.screen === "editor" || route.screen === "ux-mapping") {
         const loadedDocument = await fetchPrivateDocument(route.id || "");
         if (loadedDocument) {
           setDocuments((items) => items.some((item) => item.id === loadedDocument.id)
@@ -1715,7 +1790,7 @@ export function App() {
   }
 
   if (route.screen === "dashboard") {
-    return <Dashboard documents={documents} folders={folders} onNew={() => setNewDialog(true)} onImport={importDocument} onDelete={deleteDocument} onSaveFolder={saveFolder} onDeleteFolder={deleteFolder} onMoveDocument={moveDocument} onLogout={async () => {
+    return <Dashboard documents={documents} folders={folders} onNew={() => setNewDialog(true)} onNewUxMapping={createUxMappingProject} onImport={importDocument} onImportUxMapping={importUxMappingProject} onDelete={deleteDocument} onSaveFolder={saveFolder} onDeleteFolder={deleteFolder} onMoveDocument={moveDocument} onLogout={async () => {
       try { await apiRequest("logout", {}); } catch { /* Lock the local UI even if the network drops during logout. */ }
       finally {
         await clearLocalWorkspace();
@@ -1735,6 +1810,28 @@ export function App() {
   if (route.publicView && routeError === "unavailable") return <ServiceUnavailable />;
   if (!route.publicView && routeError === "unavailable") return <ServiceUnavailable />;
   if (!document) return <NotFound />;
+
+  if (route.screen === "ux-mapping") return <UxMappingWorkspace
+    key={`ux-mapping:${document.id}`}
+    document={document}
+    onBack={() => navigate("/")}
+    onSave={async (next) => {
+      try {
+        const result = await persistCanvasPage(next, { baseRevision: Number.isInteger(next.revision) ? next.revision : null });
+        const saved = { ...next, revision: result.revision };
+        await scheduleLocalDocumentWrite(saved, 0);
+        setDocuments((items) => items.some((item) => item.id === saved.id) ? items.map((item) => item.id === saved.id ? saved : item) : [saved, ...items]);
+        return { status: "server" };
+      } catch (error) {
+        if (error.status === 409) return { status: "conflict" };
+        const savedLocally = await scheduleLocalDocumentWrite(next, 0);
+        if (savedLocally) setDocuments((items) => items.some((item) => item.id === next.id) ? items.map((item) => item.id === next.id ? next : item) : [next, ...items]);
+        return { status: savedLocally ? "local" : "failed" };
+      }
+    }}
+    onCreateEmbedCanvas={createUxMappingCanvas}
+    onSaveTitle={(title) => setDocuments((items) => items.map((item) => item.id === document.id ? { ...item, title } : item))}
+  />;
 
   return <Editor
     key={`${document?.id || route.slug}:${route.embedMode ? "embed" : "app"}:${route.pageId || "default"}`}
@@ -1798,10 +1895,11 @@ function Login({ onLogin, serviceUnavailable = false }) {
   </div>;
 }
 
-function Dashboard({ documents, folders, onNew, onImport, onDelete, onSaveFolder, onDeleteFolder, onMoveDocument, onLogout, dialog, closeDialog, createDocument }) {
+function Dashboard({ documents, folders, onNew, onNewUxMapping, onImport, onImportUxMapping, onDelete, onSaveFolder, onDeleteFolder, onMoveDocument, onLogout, dialog, closeDialog, createDocument }) {
   const [query, setQuery] = useState("");
   const [selectedFolder, setSelectedFolder] = useState("all");
   const [importing, setImporting] = useState(false);
+  const [importingUx, setImportingUx] = useState(false);
   const [editingFolderId, setEditingFolderId] = useState(null);
   const [folderDraft, setFolderDraft] = useState("");
   const [confirmDelete, setConfirmDelete] = useState(null);
@@ -1809,6 +1907,7 @@ function Dashboard({ documents, folders, onNew, onImport, onDelete, onSaveFolder
   const [folderDropTarget, setFolderDropTarget] = useState(null);
   const [dashboardToast, setDashboardToast] = useState(null);
   const dashboardImportRef = useRef(null);
+  const uxImportRef = useRef(null);
   const folderEditCommittingRef = useRef(false);
   const dashboardToastTimerRef = useRef(null);
   const filtered = documents.filter((doc) => doc.title.toLowerCase().includes(query.toLowerCase()) && (selectedFolder === "all" || (selectedFolder === "unfiled" ? !doc.folderId : doc.folderId === selectedFolder)));
@@ -1925,6 +2024,17 @@ function Dashboard({ documents, folders, onNew, onImport, onDelete, onSaveFolder
             <section className="dashboard-heading">
               <div><h1>{selectedFolder === "all" ? "All canvases" : selectedFolder === "unfiled" ? "Unfiled" : folders.find((folder) => folder.id === selectedFolder)?.name || "Canvases"}</h1></div>
               <div className="dashboard-heading-actions">
+                <button className="secondary-button ux-dashboard-action" onClick={onNewUxMapping}><Workflow size={16} /> UX Mapping</button>
+                <button className="secondary-button ux-dashboard-action" disabled={importingUx} onClick={() => uxImportRef.current?.click()}><ArrowDownTrayIcon width="16" /> {importingUx ? "Importing…" : "Import UX JSON"}</button>
+                <input ref={uxImportRef} className="visually-hidden-input" type="file" accept=".json,application/json" onChange={async (event) => {
+                  const file = event.target.files?.[0];
+                  event.target.value = "";
+                  if (!file) return;
+                  setImportingUx(true);
+                  try { await onImportUxMapping(file); }
+                  catch (error) { window.alert(error instanceof Error ? error.message : "MyMind could not import this UX Mapping project."); }
+                  finally { setImportingUx(false); }
+                }} />
                 <button className="secondary-button" disabled={importing} onClick={() => dashboardImportRef.current?.click()}><ArrowDownTrayIcon width="18" /> {importing ? "Importing…" : "Import .mymind"}</button>
                 <input ref={dashboardImportRef} className="visually-hidden-input" type="file" accept=".mymind,application/vnd.mymind.canvas+json,application/json" onChange={async (event) => {
                   const file = event.target.files?.[0];
@@ -2093,9 +2203,10 @@ function DocumentCard({ document, folders, onMove, onDelete, isDragging, onDragS
       event.dataTransfer.setData(DOCUMENT_DRAG_TYPE, document.id);
       event.dataTransfer.setData("text/plain", document.title);
       onDragStart(document.id);
-    }} onDragEnd={onDragEnd} onClick={() => navigate(`/editor/${document.id}`)}>
+    }} onDragEnd={onDragEnd} onClick={() => navigate(document.workspaceType === "ux-mapping" ? `/ux-mapping/${document.id}` : `/editor/${document.id}`)}>
       <div className="document-preview">
         <CanvasDocumentPreview document={document} />
+        {document.workspaceType === "ux-mapping" && <span className="ux-document-badge"><Workflow size={13} /> UX Mapping</span>}
       </div>
       <div className="document-meta">
         <div><h2>{document.title}</h2><p>Updated {new Intl.DateTimeFormat("en", { month: "short", day: "numeric" }).format(new Date(document.updatedAt))}</p><div ref={folderPickerRef} className={`folder-picker ${folderOpen ? "open" : ""}`} onClick={(event) => event.stopPropagation()}><button type="button" className="folder-picker-trigger" aria-label={`Move ${document.title} to a folder`} aria-haspopup="listbox" aria-expanded={folderOpen} onClick={() => setFolderOpen((open) => !open)}><FolderOpen size={13} /><span>{selectedFolder?.name || "Unfiled"}</span><CaretDown size={11} /></button>{folderOpen && <div className="folder-picker-menu" role="listbox" aria-label={`Choose folder for ${document.title}`}><strong>Move to folder</strong><button role="option" aria-selected={!document.folderId} className={!document.folderId ? "selected" : ""} onClick={() => moveToFolder("")}><span className="folder-option-check">{!document.folderId && <Check size={13} />}</span><FolderOpen size={14} /><span>Unfiled</span></button>{folders.map((folder) => <button key={folder.id} role="option" aria-selected={document.folderId === folder.id} className={document.folderId === folder.id ? "selected" : ""} onClick={() => moveToFolder(folder.id)}><span className="folder-option-check">{document.folderId === folder.id && <Check size={13} />}</span><FolderOpen size={14} /><span>{folder.name}</span></button>)}</div>}</div></div>

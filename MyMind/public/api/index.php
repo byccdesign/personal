@@ -158,6 +158,8 @@ function document_from_row(array $row): array
         'revision' => (int) ($row['revision'] ?? 0),
         'activePageId' => $activePageId,
         'pages' => $pages,
+        'workspaceType' => (string) ($graph['workspaceType'] ?? ''),
+        'uxMapping' => is_array($graph['uxMapping'] ?? null) ? $graph['uxMapping'] : null,
         'nodes' => is_array($activePage['nodes'] ?? null) ? $activePage['nodes'] : [],
         'edges' => is_array($activePage['edges'] ?? null) ? $activePage['edges'] : [],
         'drawings' => is_array($activePage['drawings'] ?? null) ? $activePage['drawings'] : [],
@@ -231,7 +233,12 @@ function document_list_select_columns(): string
                 ELSE 0
             END
             ELSE 0
-        END AS guest_editable';
+        END AS guest_editable,
+        CASE
+            WHEN JSON_VALID(d.graph_json)
+            THEN JSON_UNQUOTE(JSON_EXTRACT(d.graph_json, "$.workspaceType"))
+            ELSE NULL
+        END AS workspace_type';
 }
 
 function document_metadata_from_row(array $row): array
@@ -243,6 +250,7 @@ function document_metadata_from_row(array $row): array
         'slug' => (string) $row['slug'],
         'shared' => (bool) $row['is_shared'],
         'guestEditable' => !empty($row['guest_editable']),
+        'workspaceType' => (string) ($row['workspace_type'] ?? ''),
         'folderId' => $folderId !== '' && strtolower($folderId) !== 'null' ? $folderId : null,
         'updatedAt' => (string) $row['updated_at'],
         'revision' => (int) ($row['revision'] ?? 0),
@@ -661,6 +669,8 @@ try {
         $graph['edges'] = $activePage['edges'];
         $graph['drawings'] = $activePage['drawings'];
         $graph['annotations'] = $activePage['annotations'];
+        if (array_key_exists('workspaceType', $incoming)) $graph['workspaceType'] = (string) $incoming['workspaceType'];
+        if (array_key_exists('uxMapping', $incoming) && is_array($incoming['uxMapping'])) $graph['uxMapping'] = $incoming['uxMapping'];
         if ($authenticated) {
             $graph['folderId'] = !empty($incoming['folderId']) ? substr((string) $incoming['folderId'], 0, 96) : null;
             $graph['guestEditable'] = !empty($incoming['guestEditable']);
@@ -1140,6 +1150,8 @@ try {
             'edges' => $activePage['edges'],
             'drawings' => $activePage['drawings'],
             'annotations' => $activePage['annotations'],
+            'workspaceType' => (string) ($document['workspaceType'] ?? ''),
+            'uxMapping' => is_array($document['uxMapping'] ?? null) ? $document['uxMapping'] : null,
         ], JSON_UNESCAPED_SLASHES);
 
         $statement = $pdo->prepare(

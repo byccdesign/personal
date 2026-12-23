@@ -607,8 +607,47 @@
       textArea.style.top = '-9999px';
       document.body.appendChild(textArea);
       textArea.select();
-      document.execCommand('copy');
-      textArea.remove();
+      try {
+        if (!document.execCommand('copy')) throw new Error('Clipboard copy failed');
+      } finally {
+        textArea.remove();
+      }
+    }
+
+    const copyStatus = document.querySelector('[data-copy-status]');
+    if (copyStatus) {
+      // Keep the live region visible above the mobile menu and outside its inert panel.
+      const check = document.querySelector('.nav-contact__check-icon').cloneNode(true);
+      check.removeAttribute('class');
+      const message = document.createElement('span');
+      copyStatus.append(check, message);
+      document.body.append(copyStatus);
+
+      let toastTimer;
+      document.querySelectorAll('[data-copy-email]').forEach((button) => {
+        let feedbackTimer;
+        button.addEventListener('click', async () => {
+          try {
+            await copyText(button.textContent.trim());
+            copyStatus.classList.remove('is-error');
+            message.textContent = 'Email copied';
+            button.classList.add('is-copied');
+            window.clearTimeout(feedbackTimer);
+            feedbackTimer = window.setTimeout(() => button.classList.remove('is-copied'), 1800);
+          } catch {
+            button.classList.remove('is-copied');
+            copyStatus.classList.add('is-error');
+            message.textContent = 'Could not copy email';
+          }
+
+          copyStatus.classList.add('is-visible');
+          window.clearTimeout(toastTimer);
+          toastTimer = window.setTimeout(() => {
+            copyStatus.classList.remove('is-visible');
+            toastTimer = window.setTimeout(() => { message.textContent = ''; }, 200);
+          }, 2200);
+        });
+      });
     }
 
     emailLinks.forEach((link) => {
@@ -766,17 +805,19 @@
 
 
     /* =========================
-    NAV SCROLL EFFECT
+    PAGE SCROLL CONTROLS
     ========================= */
 
-    const navbar = document.getElementById('navbar');
     const backToTop = document.querySelector('.back-to-top');
-    const mobileNavigation = window.matchMedia('(max-width: 768px)');
+    const aboutScrollHint = document.querySelector('.about-scroll-hint');
+    if (aboutScrollHint && window.scrollY <= 8) {
+      aboutScrollHint.classList.add('is-visible');
+    }
 
     function updateScrollControls() {
-      const hasScrolled = window.scrollY > 50;
-
-      navbar.classList.toggle('scrolled', mobileNavigation.matches && hasScrolled);
+      if (aboutScrollHint && window.scrollY > 8) {
+        aboutScrollHint.classList.remove('is-visible');
+      }
 
       if (backToTop) {
         backToTop.classList.toggle('is-visible', window.scrollY > 500);
@@ -794,6 +835,65 @@
           behavior: 'smooth'
         });
       });
+    }
+
+    // About testimonials: keep native scrolling and advance one card per step.
+    const reviews = document.querySelector('.about-reviews');
+    if (reviews) {
+      const stage = reviews.querySelector('.about-reviews__stage');
+      const deck = reviews.querySelector('.about-reviews__deck');
+      const cards = [...deck.children];
+      let step = 0;
+      let start;
+      let current;
+
+      function updateReviews() {
+        if (!step) return;
+        const distance = start - reviews.getBoundingClientRect().top;
+        const next = Math.max(0, Math.min(cards.length - 1, Math.round(distance / step)));
+        if (next === current) return;
+        current = next;
+        cards.forEach((card, index) => {
+          // Keep two card edges visible behind the active testimonial.
+          card.dataset.depth = Math.max(-1, Math.min(2, index - current));
+        });
+      }
+
+      function measureReviews() {
+        const height = window.innerHeight;
+        const inset = 20;
+        reviews.classList.toggle('is-stacked', !reducedMotionPreference.matches);
+        if (reducedMotionPreference.matches || deck.offsetHeight + inset + 16 > height) {
+          reviews.classList.remove('is-stacked');
+          cards.forEach(card => delete card.dataset.depth);
+          step = 0;
+          current = undefined;
+          return;
+        }
+
+        // On smaller screens let the heading and illustration scroll above the deck.
+        const spare = height - stage.offsetHeight;
+        let top = Math.max(inset, spare / 2);
+        if (spare < inset + 16) {
+          const layout = stage.querySelector('.about-reviews__layout');
+          const pinnedHeight = layout.offsetHeight + inset + 16 <= height
+            ? layout.offsetHeight
+            : deck.offsetHeight;
+          top = inset + pinnedHeight - stage.offsetHeight;
+        }
+        step = Math.round(height * 0.65);
+        start = top - parseFloat(getComputedStyle(reviews).paddingTop) - reviews.clientTop;
+        reviews.style.setProperty('--review-top', top + 'px');
+        reviews.style.setProperty('--review-travel', step * (cards.length - 1) + 'px');
+        updateReviews();
+      }
+
+      cards.forEach((card, index) => { card.style.zIndex = cards.length - index; });
+      window.addEventListener('scroll', updateReviews, { passive: true });
+      window.addEventListener('resize', measureReviews);
+      reducedMotionPreference.addEventListener('change', measureReviews);
+      measureReviews();
+      document.fonts.ready.then(measureReviews);
     }
 
     /* =========================
@@ -930,10 +1030,6 @@
     if (contactMenu) {
       const contactToggle = contactMenu.querySelector('.nav-contact__toggle');
       const contactPanel = contactMenu.querySelector('.nav-contact__panel');
-      const copyEmailButton = contactMenu.querySelector('[data-copy-email]');
-      const copyStatus = contactMenu.querySelector('[data-copy-status]');
-      let copyFeedbackTimer;
-
       function setContactMenuOpen(isOpen) {
         contactMenu.classList.toggle('is-open', isOpen);
         contactToggle.setAttribute('aria-expanded', String(isOpen));
@@ -971,42 +1067,6 @@
         if (event.key === 'Escape' && contactMenu.classList.contains('is-open')) {
           setContactMenuOpen(false);
           contactToggle.focus();
-        }
-      });
-
-      copyEmailButton.addEventListener('click', async () => {
-        const email = 'hi@christine-uy.com';
-
-        try {
-          if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(email);
-          } else {
-            const textArea = document.createElement('textarea');
-            textArea.value = email;
-            textArea.setAttribute('readonly', '');
-            textArea.style.position = 'fixed';
-            textArea.style.opacity = '0';
-            document.body.appendChild(textArea);
-            textArea.select();
-            const copied = document.execCommand('copy');
-            textArea.remove();
-            if (!copied) throw new Error('Clipboard copy failed');
-          }
-
-          copyEmailButton.classList.add('is-copied');
-          copyEmailButton.setAttribute('aria-label', 'Email address copied');
-          copyEmailButton.title = 'Copied';
-          copyStatus.textContent = 'Email address copied';
-          window.clearTimeout(copyFeedbackTimer);
-          copyFeedbackTimer = window.setTimeout(() => {
-            copyEmailButton.classList.remove('is-copied');
-            copyEmailButton.setAttribute('aria-label', 'Copy email address');
-            copyEmailButton.title = 'Copy email address';
-            copyStatus.textContent = '';
-          }, 1800);
-        } catch (error) {
-          copyStatus.textContent = 'Could not copy email address';
-          copyEmailButton.setAttribute('aria-label', 'Could not copy email address');
         }
       });
     }
