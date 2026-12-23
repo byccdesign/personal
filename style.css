@@ -1443,8 +1443,8 @@ a:visited {
 
     .about-logos {
       display: grid;
-      gap: 34px;
-      padding-top: 8px;
+      row-gap: 40px;
+      margin-top: clamp(28px, 4vw, 40px);
     }
 
     .about-logos__row:first-child > :last-child,
@@ -1567,7 +1567,7 @@ a:visited {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         align-items: center;
         justify-items: center;
-        gap: 28px 20px;
+        gap: 34px 20px;
       }
       .about-logos__row { display: contents; }
     }

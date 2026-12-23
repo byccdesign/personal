@@ -1,0 +1,873 @@
+{
+  "type": "mymind-canvas",
+  "version": 1,
+  "exportedAt": "2026-11-16T01:51:16.019Z",
+  "document": {
+    "id": "journey-map",
+    "title": "Titan Network App · Case Study Maps",
+    "slug": "titan-network-app-case-study-maps",
+    "shared": false,
+    "guestEditable": false,
+    "updatedAt": "2026-11-16T01:51:16.004Z",
+    "activePageId": "journey-map",
+    "pages": [
+      {
+        "id": "journey-map",
+        "name": "01 · Customer Journey",
+        "nodes": [
+          {
+            "id": "journey-heading",
+            "type": "text",
+            "x": 70,
+            "y": 36,
+            "width": 1560,
+            "height": 48,
+            "label": "Member experience · Discover to Return",
+            "fontSize": 32,
+            "textFit": "free",
+            "color": "slate"
+          },
+          {
+            "id": "journey-subheading",
+            "type": "text",
+            "x": 74,
+            "y": 91,
+            "width": 1640,
+            "height": 34,
+            "label": "Persona: A Titan Network member who wants to understand the community, learn, connect with peers, and find a reason to return.  ·  Primary goal: Find a useful starting point, make progress, build relationships, participate, and continue where they left off.",
+            "fontSize": 14,
+            "textFit": "free",
+            "color": "slate"
+          },
+          {
+            "id": "journey-matrix",
+            "type": "table",
+            "x": 70,
+            "y": 158,
+            "width": 1720,
+            "height": 680,
+            "label": "Member journey map",
+            "rows": [
+              [
+                "Journey lens",
+                "Discover",
+                "Explore",
+                "Learn",
+                "Connect",
+                "Participate",
+                "Return"
+              ],
+              [
+                "User goal",
+                "Understand what Titan Network offers and whether it is relevant to me.",
+                "Choose a learning, community, event, or help path that matches my intent.",
+                "Build understanding at the right level and know what to do next.",
+                "Find members and groups related to what I am learning or interested in.",
+                "Take a useful next step and feel comfortable contributing.",
+                "Resume progress and find new activity that matters to me."
+              ],
+              [
+                "Actions",
+                "Arrive from an invitation, shared link, or direct visit; scan the home experience.",
+                "Browse Learning, Community, Engagement, and Knowledge; compare available destinations.",
+                "Start a Foundation Series, explore Project Zero or Masterclass, or follow a Topic.",
+                "Browse Members and Groups; look for shared interests, questions, or active discussions.",
+                "Join a group, attend an event, ask a question, or share a learning milestone. (Hypothesis)",
+                "Continue a program, revisit a resource, check group discussions, or find an upcoming event. (Hypothesis)"
+              ],
+              [
+                "Touchpoints",
+                "Home · invitation or shared entry point",
+                "Primary navigation · Foundation Series · Project Zero · Masterclass · Topics · Members · Groups · Events · Resources · How to Library · FAQs",
+                "Learning · Foundation Series · Project Zero · Masterclass · Topics · Resources · How to Library · FAQs",
+                "Community · Members · Groups · Topics · Learning",
+                "Groups · Events · Members · Learning",
+                "Home · Learning · Community · Engagement · Knowledge"
+              ],
+              [
+                "Pain points",
+                "A first-time member may see several destinations without knowing which one is the best starting point. (Hypothesis)",
+                "Learning content and knowledge resources may overlap, making the right entry point hard to predict. (Hypothesis)",
+                "The sequence, expected time, and relationship among programs may not be clear before starting. (Hypothesis)",
+                "The navigation list does not show how a course or topic connects to people and groups. (Hypothesis)",
+                "Event expectations and the first action in a group may not be obvious to a new participant. (Hypothesis)",
+                "Members may have to remember where they left off or search across multiple categories. (Hypothesis)"
+              ],
+              [
+                "UX opportunities",
+                "Give new and returning members a clear first step and a concise view of what they can do here.",
+                "Describe each destination by member intent and show clear cross-links when content belongs in more than one path.",
+                "Show level, learning outcomes, progress, and a relevant next lesson or resource.",
+                "Link learning topics to relevant members and groups, with enough context to choose where to join.",
+                "Set expectations before joining or attending, then offer a simple follow-up action connected to the member's goal.",
+                "Make progress, saved resources, relevant group activity, and upcoming events easy to resume from Home."
+              ]
+            ],
+            "columnWidths": [
+              172,
+              258,
+              258,
+              258,
+              258,
+              258,
+              258
+            ],
+            "rowHeights": [
+              48,
+              112,
+              124,
+              96,
+              124,
+              124
+            ],
+            "columnTones": [
+              "slate",
+              "aqua",
+              "blue",
+              "violet",
+              "amber",
+              "blue",
+              "aqua"
+            ]
+          },
+          {
+            "id": "journey-method",
+            "type": "text",
+            "x": 74,
+            "y": 861,
+            "width": 1640,
+            "height": 42,
+            "label": "Working journey · Pain points and UX opportunities are hypotheses based on the supplied navigation; validate with member interviews and product data.",
+            "fontSize": 14,
+            "textFit": "free",
+            "color": "violet"
+          }
+        ],
+        "edges": [],
+        "drawings": [],
+        "annotations": []
+      },
+      {
+        "id": "content-map",
+        "name": "02 · Content Mapping",
+        "nodes": [
+          {
+            "id": "content-heading",
+            "type": "text",
+            "x": 70,
+            "y": 36,
+            "width": 1560,
+            "height": 48,
+            "label": "Titan Network app · content map",
+            "fontSize": 32,
+            "textFit": "free",
+            "color": "slate"
+          },
+          {
+            "id": "content-subheading",
+            "type": "text",
+            "x": 74,
+            "y": 91,
+            "width": 1640,
+            "height": 34,
+            "label": "Map the supplied navigation to its purpose, audience needs, entry points, and connections across the member experience.",
+            "fontSize": 14,
+            "textFit": "free",
+            "color": "slate"
+          },
+          {
+            "id": "content-matrix",
+            "type": "table",
+            "x": 70,
+            "y": 158,
+            "width": 1493,
+            "height": 740,
+            "label": "Content map",
+            "rows": [
+              [
+                "Content domain",
+                "Categories / destinations",
+                "Content purpose",
+                "Audience needs",
+                "Entry points",
+                "Relationships"
+              ],
+              [
+                "Home",
+                "Home",
+                "Orient members, surface relevant activity, and provide a clear route into the app.",
+                "Know what is available, where to start, and what needs attention now.",
+                "Home tab · invitation · shared or deep link · return visit",
+                "Entry point to Learning, Community, Events, and Knowledge; return point for progress and updates."
+              ],
+              [
+                "Learning",
+                "Foundation Series · Project Zero · Masterclass · Topics",
+                "Support structured programs and exploratory learning around Titan Network topics.",
+                "Understand level, outcomes, sequence, time commitment, progress, and the next useful lesson.",
+                "Learning navigation · Home recommendations · Topics · contextual links",
+                "Topics connect learning to related Members and Groups; programs link to Resources and How to Library."
+              ],
+              [
+                "Community",
+                "Members · Groups",
+                "Help members discover people, find peers, and build relationships around shared interests.",
+                "Find relevant people and groups, understand what a group is for, and know how to participate.",
+                "Community navigation · topic or member profile · event follow-up",
+                "Groups connect to Topics, Learning programs, and related Events; Members surface relevant expertise."
+              ],
+              [
+                "Engagement",
+                "Events",
+                "Turn interest into timely participation through community and learning events.",
+                "Find relevant events, understand format and expectations, and know the next action.",
+                "Engagement navigation · Home upcoming events · group invitation",
+                "Events connect to related Learning topics, hosts or Members, and relevant Groups."
+              ],
+              [
+                "Knowledge",
+                "Resources · How to Library · FAQs",
+                "Provide reference material, task guidance, and answers members can find when needed.",
+                "Locate a trustworthy answer quickly and know which resource applies to their situation.",
+                "Knowledge navigation · in-flow contextual links · FAQ/search",
+                "Resources and how-to articles support Learning programs and Group participation; FAQs support all app areas."
+              ],
+              [
+                "Cross-domain discovery",
+                "Learning ↔ Community · Learning ↔ Knowledge · Events ↔ Groups",
+                "Make relationships between learning, peers, events, and practical help visible at the moment they are useful.",
+                "Move from learning to people, from questions to an answer, and from interest to an event without restarting navigation.",
+                "Contextual links on lessons, topic, group, event, and resource pages",
+                "Contextual links appear on program, topic, resource, event, and group pages."
+              ]
+            ],
+            "columnWidths": [
+              168,
+              235,
+              280,
+              280,
+              220,
+              310
+            ],
+            "rowHeights": [
+              50,
+              102,
+              118,
+              108,
+              104,
+              125,
+              118
+            ],
+            "columnTones": [
+              "slate",
+              "aqua",
+              "blue",
+              "violet",
+              "amber",
+              "blue"
+            ]
+          },
+          {
+            "id": "content-method",
+            "type": "text",
+            "x": 74,
+            "y": 860,
+            "width": 1640,
+            "height": 42,
+            "label": "Solid structure = navigation supplied in the brief. Proposed cross-domain links are recommendations for validation.",
+            "fontSize": 14,
+            "textFit": "free",
+            "color": "violet"
+          }
+        ],
+        "edges": [],
+        "drawings": [],
+        "annotations": []
+      },
+      {
+        "id": "information-architecture",
+        "name": "03 · Information Architecture",
+        "nodes": [
+          {
+            "id": "ia-heading",
+            "type": "text",
+            "x": 70,
+            "y": 30,
+            "width": 1560,
+            "height": 48,
+            "label": "Titan Network app · information architecture",
+            "fontSize": 32,
+            "textFit": "free",
+            "color": "slate"
+          },
+          {
+            "id": "ia-subheading",
+            "type": "text",
+            "x": 74,
+            "y": 84,
+            "width": 1640,
+            "height": 34,
+            "label": "Primary navigation and supplied content hierarchy · Solid connectors show parent/child structure; dashed connectors show proposed cross-domain relationships.",
+            "fontSize": 14,
+            "textFit": "free",
+            "color": "slate"
+          },
+          {
+            "id": "ia-root",
+            "x": 725,
+            "y": 145,
+            "label": "Titan Network App",
+            "subtitle": "Primary navigation",
+            "icon": "home",
+            "color": "violet"
+          },
+          {
+            "id": "ia-home",
+            "x": 85,
+            "y": 285,
+            "label": "Home",
+            "subtitle": "Member entry and return point",
+            "icon": "home",
+            "color": "aqua"
+          },
+          {
+            "id": "ia-learning",
+            "x": 405,
+            "y": 285,
+            "label": "Learning",
+            "subtitle": "4 navigation destinations",
+            "icon": "book",
+            "color": "blue"
+          },
+          {
+            "id": "ia-community",
+            "x": 725,
+            "y": 285,
+            "label": "Community",
+            "subtitle": "2 navigation destinations",
+            "icon": "users",
+            "color": "violet"
+          },
+          {
+            "id": "ia-engagement",
+            "x": 1045,
+            "y": 285,
+            "label": "Engagement",
+            "subtitle": "1 navigation destinations",
+            "icon": "calendar",
+            "color": "amber"
+          },
+          {
+            "id": "ia-knowledge",
+            "x": 1365,
+            "y": 285,
+            "label": "Knowledge",
+            "subtitle": "3 navigation destinations",
+            "icon": "list",
+            "color": "slate"
+          },
+          {
+            "id": "ia-foundation-series",
+            "x": 405,
+            "y": 455,
+            "label": "Foundation Series",
+            "subtitle": "Learning",
+            "icon": "file",
+            "color": "blue"
+          },
+          {
+            "id": "ia-project-zero",
+            "x": 405,
+            "y": 573,
+            "label": "Project Zero",
+            "subtitle": "Learning",
+            "icon": "file",
+            "color": "blue"
+          },
+          {
+            "id": "ia-masterclass",
+            "x": 405,
+            "y": 691,
+            "label": "Masterclass",
+            "subtitle": "Learning",
+            "icon": "file",
+            "color": "blue"
+          },
+          {
+            "id": "ia-topics",
+            "x": 405,
+            "y": 809,
+            "label": "Topics",
+            "subtitle": "Learning",
+            "icon": "file",
+            "color": "blue"
+          },
+          {
+            "id": "ia-members",
+            "x": 725,
+            "y": 455,
+            "label": "Members",
+            "subtitle": "Community",
+            "icon": "file",
+            "color": "violet"
+          },
+          {
+            "id": "ia-groups",
+            "x": 725,
+            "y": 573,
+            "label": "Groups",
+            "subtitle": "Community",
+            "icon": "file",
+            "color": "violet"
+          },
+          {
+            "id": "ia-events",
+            "x": 1045,
+            "y": 455,
+            "label": "Events",
+            "subtitle": "Engagement",
+            "icon": "file",
+            "color": "amber"
+          },
+          {
+            "id": "ia-resources",
+            "x": 1365,
+            "y": 455,
+            "label": "Resources",
+            "subtitle": "Knowledge",
+            "icon": "file",
+            "color": "slate"
+          },
+          {
+            "id": "ia-how-to-library",
+            "x": 1365,
+            "y": 573,
+            "label": "How to Library",
+            "subtitle": "Knowledge",
+            "icon": "file",
+            "color": "slate"
+          },
+          {
+            "id": "ia-faqs",
+            "x": 1365,
+            "y": 691,
+            "label": "FAQs",
+            "subtitle": "Knowledge",
+            "icon": "file",
+            "color": "slate"
+          },
+          {
+            "id": "ia-proposal-branch",
+            "x": 725,
+            "y": 945,
+            "label": "Proposed navigation improvements",
+            "subtitle": "Separate from supplied navigation",
+            "icon": "sparkle",
+            "color": "violet"
+          },
+          {
+            "id": "ia-proposal-heading",
+            "type": "text",
+            "x": 74,
+            "y": 895,
+            "width": 1500,
+            "height": 32,
+            "label": "PROPOSED NAVIGATION IMPROVEMENTS",
+            "fontSize": 17,
+            "textFit": "free",
+            "color": "violet"
+          },
+          {
+            "id": "ia-proposal-proposed-learning-path",
+            "x": 75,
+            "y": 1075,
+            "label": "Show progress and Continue Learning",
+            "subtitle": "Recommendation",
+            "icon": "sparkle",
+            "color": "violet"
+          },
+          {
+            "id": "ia-proposal-proposed-contextual-links",
+            "x": 475,
+            "y": 1075,
+            "label": "Connect topics to relevant Members and Groups",
+            "subtitle": "Recommendation",
+            "icon": "sparkle",
+            "color": "violet"
+          },
+          {
+            "id": "ia-proposal-proposed-knowledge-search",
+            "x": 875,
+            "y": 1075,
+            "label": "Search Resources, How to Library, and FAQs together",
+            "subtitle": "Recommendation",
+            "icon": "sparkle",
+            "color": "violet"
+          },
+          {
+            "id": "ia-proposal-proposed-event-context",
+            "x": 1275,
+            "y": 1075,
+            "label": "Link Events to related learning and groups",
+            "subtitle": "Recommendation",
+            "icon": "sparkle",
+            "color": "violet"
+          }
+        ],
+        "edges": [
+          {
+            "id": "ia-root-ia-home",
+            "source": "ia-root",
+            "target": "ia-home",
+            "sourcePort": "bottom",
+            "targetPort": "top",
+            "bendAxis": "y",
+            "routing": "orthogonal",
+            "label": ""
+          },
+          {
+            "id": "ia-root-ia-learning",
+            "source": "ia-root",
+            "target": "ia-learning",
+            "sourcePort": "bottom",
+            "targetPort": "top",
+            "bendAxis": "y",
+            "routing": "orthogonal",
+            "label": ""
+          },
+          {
+            "id": "ia-root-ia-community",
+            "source": "ia-root",
+            "target": "ia-community",
+            "sourcePort": "bottom",
+            "targetPort": "top",
+            "bendAxis": "y",
+            "routing": "orthogonal",
+            "label": ""
+          },
+          {
+            "id": "ia-root-ia-engagement",
+            "source": "ia-root",
+            "target": "ia-engagement",
+            "sourcePort": "bottom",
+            "targetPort": "top",
+            "bendAxis": "y",
+            "routing": "orthogonal",
+            "label": ""
+          },
+          {
+            "id": "ia-root-ia-knowledge",
+            "source": "ia-root",
+            "target": "ia-knowledge",
+            "sourcePort": "bottom",
+            "targetPort": "top",
+            "bendAxis": "y",
+            "routing": "orthogonal",
+            "label": ""
+          },
+          {
+            "id": "ia-learning-foundation-series",
+            "source": "ia-learning",
+            "target": "ia-foundation-series",
+            "sourcePort": "bottom",
+            "targetPort": "top",
+            "bendAxis": "y",
+            "routing": "orthogonal",
+            "label": ""
+          },
+          {
+            "id": "ia-learning-project-zero",
+            "source": "ia-learning",
+            "target": "ia-project-zero",
+            "sourcePort": "bottom",
+            "targetPort": "top",
+            "bendAxis": "y",
+            "routing": "orthogonal",
+            "label": ""
+          },
+          {
+            "id": "ia-learning-masterclass",
+            "source": "ia-learning",
+            "target": "ia-masterclass",
+            "sourcePort": "bottom",
+            "targetPort": "top",
+            "bendAxis": "y",
+            "routing": "orthogonal",
+            "label": ""
+          },
+          {
+            "id": "ia-learning-topics",
+            "source": "ia-learning",
+            "target": "ia-topics",
+            "sourcePort": "bottom",
+            "targetPort": "top",
+            "bendAxis": "y",
+            "routing": "orthogonal",
+            "label": ""
+          },
+          {
+            "id": "ia-community-members",
+            "source": "ia-community",
+            "target": "ia-members",
+            "sourcePort": "bottom",
+            "targetPort": "top",
+            "bendAxis": "y",
+            "routing": "orthogonal",
+            "label": ""
+          },
+          {
+            "id": "ia-community-groups",
+            "source": "ia-community",
+            "target": "ia-groups",
+            "sourcePort": "bottom",
+            "targetPort": "top",
+            "bendAxis": "y",
+            "routing": "orthogonal",
+            "label": ""
+          },
+          {
+            "id": "ia-engagement-events",
+            "source": "ia-engagement",
+            "target": "ia-events",
+            "sourcePort": "bottom",
+            "targetPort": "top",
+            "bendAxis": "y",
+            "routing": "orthogonal",
+            "label": ""
+          },
+          {
+            "id": "ia-knowledge-resources",
+            "source": "ia-knowledge",
+            "target": "ia-resources",
+            "sourcePort": "bottom",
+            "targetPort": "top",
+            "bendAxis": "y",
+            "routing": "orthogonal",
+            "label": ""
+          },
+          {
+            "id": "ia-knowledge-how-to-library",
+            "source": "ia-knowledge",
+            "target": "ia-how-to-library",
+            "sourcePort": "bottom",
+            "targetPort": "top",
+            "bendAxis": "y",
+            "routing": "orthogonal",
+            "label": ""
+          },
+          {
+            "id": "ia-knowledge-faqs",
+            "source": "ia-knowledge",
+            "target": "ia-faqs",
+            "sourcePort": "bottom",
+            "targetPort": "top",
+            "bendAxis": "y",
+            "routing": "orthogonal",
+            "label": ""
+          },
+          {
+            "id": "ia-cross-learning-community",
+            "source": "ia-learning",
+            "target": "ia-community",
+            "sourcePort": "right",
+            "targetPort": "left",
+            "bendAxis": "x",
+            "routing": "orthogonal",
+            "lineStyle": "dashed",
+            "label": "Proposed · peer learning"
+          },
+          {
+            "id": "ia-cross-learning-knowledge",
+            "source": "ia-learning",
+            "target": "ia-knowledge",
+            "sourcePort": "right",
+            "targetPort": "left",
+            "bendAxis": "x",
+            "routing": "orthogonal",
+            "lineStyle": "dashed",
+            "label": "Proposed · learning support"
+          },
+          {
+            "id": "ia-proposal-branch-proposed-learning-path",
+            "source": "ia-proposal-branch",
+            "target": "ia-proposal-proposed-learning-path",
+            "sourcePort": "bottom",
+            "targetPort": "top",
+            "bendAxis": "y",
+            "routing": "orthogonal",
+            "lineStyle": "dashed",
+            "label": ""
+          },
+          {
+            "id": "ia-proposal-branch-proposed-contextual-links",
+            "source": "ia-proposal-branch",
+            "target": "ia-proposal-proposed-contextual-links",
+            "sourcePort": "bottom",
+            "targetPort": "top",
+            "bendAxis": "y",
+            "routing": "orthogonal",
+            "lineStyle": "dashed",
+            "label": ""
+          },
+          {
+            "id": "ia-proposal-branch-proposed-knowledge-search",
+            "source": "ia-proposal-branch",
+            "target": "ia-proposal-proposed-knowledge-search",
+            "sourcePort": "bottom",
+            "targetPort": "top",
+            "bendAxis": "y",
+            "routing": "orthogonal",
+            "lineStyle": "dashed",
+            "label": ""
+          },
+          {
+            "id": "ia-proposal-branch-proposed-event-context",
+            "source": "ia-proposal-branch",
+            "target": "ia-proposal-proposed-event-context",
+            "sourcePort": "bottom",
+            "targetPort": "top",
+            "bendAxis": "y",
+            "routing": "orthogonal",
+            "lineStyle": "dashed",
+            "label": ""
+          }
+        ],
+        "drawings": [],
+        "annotations": []
+      }
+    ],
+    "name": "01 · Customer Journey",
+    "nodes": [
+      {
+        "id": "journey-heading",
+        "type": "text",
+        "x": 70,
+        "y": 36,
+        "width": 1560,
+        "height": 48,
+        "label": "Member experience · Discover to Return",
+        "fontSize": 32,
+        "textFit": "free",
+        "color": "slate"
+      },
+      {
+        "id": "journey-subheading",
+        "type": "text",
+        "x": 74,
+        "y": 91,
+        "width": 1640,
+        "height": 34,
+        "label": "Persona: A Titan Network member who wants to understand the community, learn, connect with peers, and find a reason to return.  ·  Primary goal: Find a useful starting point, make progress, build relationships, participate, and continue where they left off.",
+        "fontSize": 14,
+        "textFit": "free",
+        "color": "slate"
+      },
+      {
+        "id": "journey-matrix",
+        "type": "table",
+        "x": 70,
+        "y": 158,
+        "width": 1720,
+        "height": 680,
+        "label": "Member journey map",
+        "rows": [
+          [
+            "Journey lens",
+            "Discover",
+            "Explore",
+            "Learn",
+            "Connect",
+            "Participate",
+            "Return"
+          ],
+          [
+            "User goal",
+            "Understand what Titan Network offers and whether it is relevant to me.",
+            "Choose a learning, community, event, or help path that matches my intent.",
+            "Build understanding at the right level and know what to do next.",
+            "Find members and groups related to what I am learning or interested in.",
+            "Take a useful next step and feel comfortable contributing.",
+            "Resume progress and find new activity that matters to me."
+          ],
+          [
+            "Actions",
+            "Arrive from an invitation, shared link, or direct visit; scan the home experience.",
+            "Browse Learning, Community, Engagement, and Knowledge; compare available destinations.",
+            "Start a Foundation Series, explore Project Zero or Masterclass, or follow a Topic.",
+            "Browse Members and Groups; look for shared interests, questions, or active discussions.",
+            "Join a group, attend an event, ask a question, or share a learning milestone. (Hypothesis)",
+            "Continue a program, revisit a resource, check group discussions, or find an upcoming event. (Hypothesis)"
+          ],
+          [
+            "Touchpoints",
+            "Home · invitation or shared entry point",
+            "Primary navigation · Foundation Series · Project Zero · Masterclass · Topics · Members · Groups · Events · Resources · How to Library · FAQs",
+            "Learning · Foundation Series · Project Zero · Masterclass · Topics · Resources · How to Library · FAQs",
+            "Community · Members · Groups · Topics · Learning",
+            "Groups · Events · Members · Learning",
+            "Home · Learning · Community · Engagement · Knowledge"
+          ],
+          [
+            "Pain points",
+            "A first-time member may see several destinations without knowing which one is the best starting point. (Hypothesis)",
+            "Learning content and knowledge resources may overlap, making the right entry point hard to predict. (Hypothesis)",
+            "The sequence, expected time, and relationship among programs may not be clear before starting. (Hypothesis)",
+            "The navigation list does not show how a course or topic connects to people and groups. (Hypothesis)",
+            "Event expectations and the first action in a group may not be obvious to a new participant. (Hypothesis)",
+            "Members may have to remember where they left off or search across multiple categories. (Hypothesis)"
+          ],
+          [
+            "UX opportunities",
+            "Give new and returning members a clear first step and a concise view of what they can do here.",
+            "Describe each destination by member intent and show clear cross-links when content belongs in more than one path.",
+            "Show level, learning outcomes, progress, and a relevant next lesson or resource.",
+            "Link learning topics to relevant members and groups, with enough context to choose where to join.",
+            "Set expectations before joining or attending, then offer a simple follow-up action connected to the member's goal.",
+            "Make progress, saved resources, relevant group activity, and upcoming events easy to resume from Home."
+          ]
+        ],
+        "columnWidths": [
+          172,
+          258,
+          258,
+          258,
+          258,
+          258,
+          258
+        ],
+        "rowHeights": [
+          48,
+          112,
+          124,
+          96,
+          124,
+          124
+        ],
+        "columnTones": [
+          "slate",
+          "aqua",
+          "blue",
+          "violet",
+          "amber",
+          "blue",
+          "aqua"
+        ]
+      },
+      {
+        "id": "journey-method",
+        "type": "text",
+        "x": 74,
+        "y": 861,
+        "width": 1640,
+        "height": 42,
+        "label": "Working journey · Pain points and UX opportunities are hypotheses based on the supplied navigation; validate with member interviews and product data.",
+        "fontSize": 14,
+        "textFit": "free",
+        "color": "violet"
+      }
+    ],
+    "edges": [],
+    "drawings": [],
+    "annotations": []
+  }
+}
