@@ -145,12 +145,6 @@
   cursor: not-allowed;
 }
 
-.back-to-top.is-hidden-for-button-demo {
-  visibility: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-}
-
 @media (max-width: 720px) {
   .button-specimen {
     gap: 16px;

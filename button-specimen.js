@@ -5,7 +5,6 @@
   const host = specimen.querySelector("[data-exploded-host]");
   const button = specimen.querySelector("[data-live-button]");
   const localeSelect = specimen.querySelector("[data-locale]");
-  const backToTop = document.querySelector(".back-to-top");
   const labels = {
     en: { text: "Join Freelancer", lang: "en" },
     de: { text: "Freelancer beitreten", lang: "de" },
@@ -50,12 +49,6 @@
       changingLocale = false;
     }
   });
-
-  if (backToTop && "IntersectionObserver" in window) {
-    new IntersectionObserver(([entry]) => {
-      backToTop.classList.toggle("is-hidden-for-button-demo", entry.isIntersecting);
-    }, { threshold: 0.01 }).observe(specimen);
-  }
 
   mountFigure();
 })();

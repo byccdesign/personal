@@ -1,54 +1,3 @@
-
-    /* =========================
-    CUSTOM CURSOR
-    ========================= */
-    const cursor = document.querySelector(".cursor");
-    const ring = document.querySelector(".cursor-ring");
-
-    let mouseX = 0;
-    let mouseY = 0;
-
-    let ringX = 0;
-    let ringY = 0;
-
-    if (cursor && ring) {
-      document.addEventListener("mousemove", (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-
-        cursor.style.left = `${mouseX}px`;
-        cursor.style.top = `${mouseY}px`;
-      });
-
-      function animateRing() {
-        ringX += (mouseX - ringX) * 0.15;
-        ringY += (mouseY - ringY) * 0.15;
-
-        ring.style.left = `${ringX}px`;
-        ring.style.top = `${ringY}px`;
-
-        requestAnimationFrame(animateRing);
-      }
-
-      animateRing();
-
-      const hoverTargets = document.querySelectorAll(
-        "a, button, .hover-target, [role='button']"
-      );
-
-      hoverTargets.forEach((target) => {
-        target.addEventListener("mouseenter", () => {
-          cursor.classList.add("active");
-          ring.classList.add("active");
-        });
-
-        target.addEventListener("mouseleave", () => {
-          cursor.classList.remove("active");
-          ring.classList.remove("active");
-        });
-      });
-    }
-
     /* =========================
     BEFORE / AFTER SLIDER
     ========================= */
@@ -860,7 +809,6 @@
     PAGE SCROLL CONTROLS
     ========================= */
 
-    const backToTop = document.querySelector('.back-to-top');
     const aboutScrollHint = document.querySelector('.about-scroll-hint');
     if (aboutScrollHint && window.scrollY <= 8) {
       aboutScrollHint.classList.add('is-visible');
@@ -871,23 +819,11 @@
         aboutScrollHint.classList.remove('is-visible');
       }
 
-      if (backToTop) {
-        backToTop.classList.toggle('is-visible', window.scrollY > 500);
-      }
     }
 
     window.addEventListener('scroll', updateScrollControls);
     window.addEventListener('resize', updateScrollControls, { passive: true });
     updateScrollControls();
-
-    if (backToTop) {
-      backToTop.addEventListener('click', () => {
-        window.scrollTo({
-          top: 0,
-          behavior: 'smooth'
-        });
-      });
-    }
 
     // About testimonials: keep native scrolling and advance one card per step.
     const reviews = document.querySelector('.about-reviews');
@@ -1550,3 +1486,14 @@
         });
       });
     }
+
+
+// Tap a footer polaroid to reveal it on touch screens.
+document.querySelectorAll('.footer-polaroid').forEach((card) => {
+  card.addEventListener('click', () => {
+    const expanded = card.getAttribute('aria-pressed') !== 'true';
+    document.querySelectorAll('.footer-polaroid').forEach((item) => {
+      item.setAttribute('aria-pressed', String(item === card && expanded));
+    });
+  });
+});

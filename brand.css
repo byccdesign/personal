@@ -1244,15 +1244,6 @@ body.brand-modal-open {
   font-family: "Plus Jakarta Sans", sans-serif;
 }
 
-.case-study-page .cursor {
-  background: var(--line);
-  mix-blend-mode: normal;
-}
-
-.case-study-page .cursor-ring {
-  border-color: rgba(49, 49, 49, 0.2);
-}
-
 .case-study a,
 .case-study a:link,
 .case-study a:visited {
