@@ -2303,7 +2303,7 @@ a:visited {
 
     /* About page testimonials */
     .about-reviews {
-      padding: clamp(64px, 9vw, 130px) var(--site-gutter);
+      padding: clamp(100px, 9vw, 130px) var(--site-gutter);
       border-top: 1px solid color-mix(in srgb, var(--color-border) 60%, var(--bg));
       background: radial-gradient(circle at 86% 4%, rgba(255, 214, 159, 0.32), transparent 25%),
         var(--color-paper);
@@ -2332,8 +2332,8 @@ a:visited {
 
     .about-reviews__layout {
       display: grid;
-      grid-template-columns: minmax(420px, 552fr) minmax(0, 709fr);
-      gap: 3%;
+      grid-template-columns: minmax(420px, 700fr) minmax(0, 700fr);
+      gap: 10%;
       align-items: center;
     }
 
@@ -2480,7 +2480,7 @@ a:visited {
       }
       .about-reviews__image {
         grid-row: 1;
-        width: min(78%, 25svh);
+        width: min(80%, 45svh);
         margin: auto;
       }
       .about-reviews h2 { margin-bottom: 20px; }
