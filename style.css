@@ -1114,24 +1114,6 @@ a:visited {
       margin: 0 auto 135px;
     }
 
-    .about-hero__scene {
-      --contact-shadow: color-mix(in srgb, var(--color-charcoal) 34%, transparent);
-      --floor-shadow: color-mix(in srgb, var(--color-charcoal) 16%, transparent);
-      width: min(100%, 408px);
-      align-self: start;
-      /* Contact points follow the table legs, chair base and grounded shoe. */
-      background:
-radial-gradient(ellipse 4% 0.9% at 8% 91.6%, var(--contact-shadow), transparent),
-        radial-gradient(ellipse 5% 1% at 11.7% 96.4%, var(--contact-shadow), transparent),
-        radial-gradient(ellipse 5% 1% at 30.5% 95.1%, var(--contact-shadow), transparent),
-        radial-gradient(ellipse 5% 1% at 24% 82.5%, var(--contact-shadow), transparent),
-        radial-gradient(ellipse 5% 1% at 30.4% 87.1%, var(--contact-shadow), transparent),
-        radial-gradient(ellipse 12% 1.7% at 65% 89%, var(--contact-shadow), transparent),
-        radial-gradient(ellipse 22% 6% at 23% 91%, var(--floor-shadow), transparent),
-        radial-gradient(ellipse 24% 6% at 65% 89%, var(--floor-shadow), transparent),
-        radial-gradient(ellipse 47% 13% at 48% 84%, var(--floor-shadow), transparent)   
-       }
-
     .about-hero__image {
       display: block;
       width: 100%;
