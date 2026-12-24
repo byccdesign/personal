@@ -1341,58 +1341,85 @@
 
     const ditherHeading = document.querySelector('[data-dither-reveal]');
     if (ditherHeading && !prefersReducedMotion.matches) {
-      ditherHeading.classList.add('is-revealing');
-      document.fonts.ready.then(() => {
-        if (prefersReducedMotion.matches) {
-          ditherHeading.classList.remove('is-revealing');
-          return;
-        }
-        const canvas = document.createElement('canvas');
-        const context = canvas.getContext('2d');
-        if (!context) {
-          ditherHeading.classList.remove('is-revealing');
-          return;
-        }
-        const cell = 2;
-        canvas.width = Math.ceil(ditherHeading.clientWidth / cell);
-        canvas.height = Math.ceil(ditherHeading.clientHeight / cell);
+      // Use one decoded sprite sheet so each repaint only moves the mask.
+      const canvas = document.createElement('canvas');
+      const context = canvas.getContext('2d');
+      if (context) {
+        const frameCount = 97;
+        const frameHeight = Math.ceil(ditherHeading.clientHeight / 3);
+        canvas.width = Math.ceil(ditherHeading.clientWidth / 3);
+        canvas.height = frameHeight * frameCount;
         const pattern = [
           [0, 8, 2, 10],
           [12, 4, 14, 6],
           [3, 11, 1, 9],
           [15, 7, 13, 5]
         ];
-        let started;
-
-        function finishReveal() {
-          ditherHeading.style.removeProperty('mask-image');
-          ditherHeading.style.removeProperty('-webkit-mask-image');
-          ditherHeading.classList.remove('is-revealing');
-        }
-
-        function revealFrame(time) {
-          started ??= time;
-          const progress = Math.min((time - started) / 1600, 1);
-          if (progress === 1 || prefersReducedMotion.matches) {
-            finishReveal();
-            return;
-          }
-          context.clearRect(0, 0, canvas.width, canvas.height);
-          context.fillStyle = '#fff';
-          for (let y = 0; y < canvas.height; y++) {
+        context.fillStyle = '#fff';
+        for (let frame = 0; frame < frameCount; frame++) {
+          for (let y = 0; y < frameHeight; y++) {
             for (let x = 0; x < canvas.width; x++) {
               const threshold = x / canvas.width * 0.35 + pattern[y % 4][x % 4] / 16 * 0.65;
-              if (threshold < progress) context.fillRect(x, y, 1, 1);
+              if (threshold < (frame + 1) / frameCount) {
+                context.fillRect(x, y + frame * frameHeight, 1, 1);
+              }
             }
           }
-          const mask = `url("${canvas.toDataURL()}")`;
-          ditherHeading.style.maskImage = mask;
-          ditherHeading.style.webkitMaskImage = mask;
-          requestAnimationFrame(revealFrame);
         }
 
-        requestAnimationFrame(revealFrame);
-      });
+        const image = new Image();
+        image.src = canvas.toDataURL();
+        const ready = image.decode();
+        // Keep the finished heading visible if frame decoding is slow or unavailable.
+        Promise.race([ready.then(() => true), new Promise(resolve => setTimeout(() => resolve(false), 250))])
+          .then((loaded) => {
+            if (!loaded || prefersReducedMotion.matches) return;
+            let started;
+            let previousFrame = -1;
+            let finished = false;
+
+            function finishReveal() {
+              if (finished) return;
+              finished = true;
+              ditherHeading.style.maskImage = 'none';
+              ditherHeading.style.webkitMaskImage = 'none';
+              ditherHeading.style.removeProperty('mask-size');
+              ditherHeading.style.removeProperty('-webkit-mask-size');
+              ditherHeading.style.removeProperty('mask-position');
+              ditherHeading.style.removeProperty('-webkit-mask-position');
+              ditherHeading.classList.remove('is-revealing');
+            }
+
+            function revealFrame(time) {
+              if (finished) return;
+              started ??= time;
+              const progress = Math.min((time - started) / 1600, 1);
+              if (progress === 1 || prefersReducedMotion.matches) {
+                finishReveal();
+                return;
+              }
+              const frame = Math.min(frameCount - 1, Math.floor(progress * (frameCount - 1)));
+              if (frame !== previousFrame) {
+                const position = `0% ${frame / (frameCount - 1) * 100}%`;
+                ditherHeading.style.maskPosition = position;
+                ditherHeading.style.webkitMaskPosition = position;
+                previousFrame = frame;
+              }
+              requestAnimationFrame(revealFrame);
+            }
+
+            ditherHeading.classList.add('is-revealing');
+            const mask = `url("${image.src}")`;
+            ditherHeading.style.maskImage = mask;
+            ditherHeading.style.webkitMaskImage = mask;
+            ditherHeading.style.maskSize = `100% ${frameCount * 100}%`;
+            ditherHeading.style.webkitMaskSize = `100% ${frameCount * 100}%`;
+            ditherHeading.style.maskPosition = '0% 0%';
+            ditherHeading.style.webkitMaskPosition = '0% 0%';
+            requestAnimationFrame(revealFrame);
+            setTimeout(finishReveal, 1800);
+          }).catch(() => {});
+      }
     }
 
     /* =========================
