@@ -1253,7 +1253,7 @@ radial-gradient(ellipse 4% 0.9% at 8% 91.6%, var(--contact-shadow), transparent)
     .about-section {
       max-width: 600px;
       margin-inline: auto;
-      padding-left: min(8vw, 112px);
+      padding-left: min(8vw, 80px);
       box-sizing: content-box;
     }
 
