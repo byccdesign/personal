@@ -555,7 +555,7 @@
           for (const letter of group.children) {
             const x = group.offsetLeft + letter.offsetLeft;
             const y = group.offsetTop + letter.offsetTop;
-            letter.style.backgroundPosition = `-${x}px -${y}px`;
+            letter.style.backgroundPosition = `${-x}px ${-y}px`;
             letter.style.backgroundSize = `${heading.clientWidth}px ${heading.clientHeight}px`;
           }
         }
@@ -1271,16 +1271,13 @@
 
     // subtle mouse parallax
     const hero = document.querySelector('.hero');
-    const center = document.querySelector('.center-content');
     const svg = document.querySelector('.c-wrapper svg');
 
-    if (hero && center && svg) {
+    if (hero && svg) {
       hero.addEventListener('mousemove', (e) => {
 
         const x = (e.clientX / window.innerWidth - 0.5);
         const y = (e.clientY / window.innerHeight - 0.5);
-
-        center.style.transform = `translate(${x * 12}px, ${y * 12}px)`;
 
         svg.style.transform =
           `translate(${x * 20}px, ${y * 20}px)`;
@@ -1288,8 +1285,113 @@
 
       hero.addEventListener('mouseleave', () => {
 
-        center.style.transform = `translate(0px, 0px)`;
         svg.style.transform = `translate(0px,0px)`;
+      });
+    }
+
+    const textReveals = document.querySelectorAll('[data-text-reveal]');
+    if (textReveals.length && 'IntersectionObserver' in window && !prefersReducedMotion.matches) {
+      const textRevealObserver = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-text-visible');
+            textRevealObserver.unobserve(entry.target);
+          }
+        }
+      }, { threshold: 0.15 });
+
+      textReveals.forEach((paragraph) => {
+        const accessibleText = document.createElement('span');
+        accessibleText.className = 'text-reveal__accessible';
+        accessibleText.textContent = paragraph.textContent;
+        const visual = document.createElement('span');
+        visual.setAttribute('aria-hidden', 'true');
+        visual.append(...paragraph.childNodes);
+        paragraph.append(accessibleText, visual);
+
+        const walker = document.createTreeWalker(visual, NodeFilter.SHOW_TEXT);
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        const count = accessibleText.textContent.length;
+        let index = 0;
+        for (const node of nodes) {
+          const fragment = document.createDocumentFragment();
+          for (const word of node.textContent.split(/(\s+)/)) {
+            if (/^\s*$/.test(word)) {
+              fragment.append(word);
+              continue;
+            }
+            const group = document.createElement('span');
+            group.className = 'text-reveal__word';
+            for (const character of word) {
+              const letter = document.createElement('span');
+              letter.className = 'text-reveal__letter';
+              letter.style.setProperty('--reveal-delay', `${index++ * Math.min(22, 1200 / count)}ms`);
+              letter.textContent = character;
+              group.append(letter);
+            }
+            fragment.append(group);
+          }
+          node.replaceWith(fragment);
+        }
+        paragraph.classList.add('has-text-reveal');
+        textRevealObserver.observe(paragraph);
+      });
+    }
+
+    const ditherHeading = document.querySelector('[data-dither-reveal]');
+    if (ditherHeading && !prefersReducedMotion.matches) {
+      ditherHeading.classList.add('is-revealing');
+      document.fonts.ready.then(() => {
+        if (prefersReducedMotion.matches) {
+          ditherHeading.classList.remove('is-revealing');
+          return;
+        }
+        const canvas = document.createElement('canvas');
+        const context = canvas.getContext('2d');
+        if (!context) {
+          ditherHeading.classList.remove('is-revealing');
+          return;
+        }
+        const cell = 2;
+        canvas.width = Math.ceil(ditherHeading.clientWidth / cell);
+        canvas.height = Math.ceil(ditherHeading.clientHeight / cell);
+        const pattern = [
+          [0, 8, 2, 10],
+          [12, 4, 14, 6],
+          [3, 11, 1, 9],
+          [15, 7, 13, 5]
+        ];
+        let started;
+
+        function finishReveal() {
+          ditherHeading.style.removeProperty('mask-image');
+          ditherHeading.style.removeProperty('-webkit-mask-image');
+          ditherHeading.classList.remove('is-revealing');
+        }
+
+        function revealFrame(time) {
+          started ??= time;
+          const progress = Math.min((time - started) / 1600, 1);
+          if (progress === 1 || prefersReducedMotion.matches) {
+            finishReveal();
+            return;
+          }
+          context.clearRect(0, 0, canvas.width, canvas.height);
+          context.fillStyle = '#fff';
+          for (let y = 0; y < canvas.height; y++) {
+            for (let x = 0; x < canvas.width; x++) {
+              const threshold = x / canvas.width * 0.35 + pattern[y % 4][x % 4] / 16 * 0.65;
+              if (threshold < progress) context.fillRect(x, y, 1, 1);
+            }
+          }
+          const mask = `url("${canvas.toDataURL()}")`;
+          ditherHeading.style.maskImage = mask;
+          ditherHeading.style.webkitMaskImage = mask;
+          requestAnimationFrame(revealFrame);
+        }
+
+        requestAnimationFrame(revealFrame);
       });
     }
 
@@ -1489,9 +1591,24 @@
 
 
 // Tap a footer polaroid to reveal it on touch screens.
+const polaroidLiftSound = new Audio('/audio/bencho-lift.wav');
+polaroidLiftSound.preload = 'auto';
+
+function playPolaroidLift() {
+  polaroidLiftSound.currentTime = 0;
+  polaroidLiftSound.play().catch(() => {});
+}
+
 document.querySelectorAll('.footer-polaroid').forEach((card) => {
+  card.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'mouse') playPolaroidLift();
+  });
+  card.addEventListener('focus', () => {
+    if (card.matches(':focus-visible')) playPolaroidLift();
+  });
   card.addEventListener('click', () => {
     const expanded = card.getAttribute('aria-pressed') !== 'true';
+    if (expanded && !window.matchMedia('(hover: hover)').matches) playPolaroidLift();
     document.querySelectorAll('.footer-polaroid').forEach((item) => {
       item.setAttribute('aria-pressed', String(item === card && expanded));
     });
