@@ -7,8 +7,9 @@ RewriteEngine On
 </IfModule>
 
 
-# Block direct public access to /vid/ and anything inside it.
-RewriteRule ^img/?$ - [F,L]
+# Block video directory URLs, including subfolders, while allowing video files.
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^vid(?:/.*)?$ - [F,L]
 
 # Block direct directory access to /img/ while allowing files inside it.
 RewriteRule ^img/?$ - [F,L]
